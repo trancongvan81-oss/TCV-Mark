@@ -1654,13 +1654,68 @@ h3.ph {
   .re-body { max-width: 1020px; }
 }
 
+  /* ---------- Trang chu + Sao luu online (TCV Mark 1.1) ---------- */
+  .in-home .tabs, .in-home .listcard, .in-home #cfgChip { display: none !important; }
+  .in-home .top { background: linear-gradient(135deg, #1c3f94, #2f5fd0); color: #fff; margin: -14px calc(-1 * max(16px, env(safe-area-inset-left, 0px))) 0; padding: 14px max(16px, env(safe-area-inset-left, 0px)); border-radius: 0 0 18px 18px; box-shadow: 0 4px 14px rgba(28,63,148,.3); }
+  .in-home .top h1 { color: #fff; }
+  .home-head { background: var(--ink); color: var(--ink-fg); border-radius: 14px; padding: 14px 16px; margin-top: 14px; }
+  .home-head h2 { color: var(--ink-fg); font-size: 21px; margin: 0 0 4px; }
+  .home-head .hint { color: var(--ink-fg); opacity: .85; }
+  .hlist { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+  .hcard { background: var(--card); border: 1px solid var(--line); border-left: 6px solid var(--ac, var(--ink)); border-radius: 14px; padding: 14px; cursor: pointer; display: grid; grid-template-columns: 1fr auto; column-gap: 10px; row-gap: 8px; box-shadow: 0 3px 10px rgba(20,40,100,.12); }
+  .hcard.cur { border-color: var(--ac, var(--ink)); box-shadow: 0 0 0 2px var(--ac, var(--ink)), 0 3px 10px rgba(20,40,100,.15); }
+  .hcard:active { background: var(--ink-soft); }
+  .hcard[data-sh='f'] { --ac: #1c3f94; }
+  .hcard[data-sh='t'] { --ac: #0e8a5f; }
+  .hcard[data-sh='m'] { --ac: #d9730d; }
+  .hcard[data-sh='e'] { --ac: #7a3fc4; }
+  .hc-top { grid-column: 1; grid-row: 1; display: flex; gap: 10px; align-items: flex-start; min-width: 0; }
+  .hc-ico { flex: none; width: 40px; height: 40px; border-radius: 10px; background: var(--ac, var(--ink)); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; }
+  .hc-main { flex: 1; min-width: 0; }
+  .hc-t { font-weight: 700; font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hc-s { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  .hc-cur { font-size: 11px; color: var(--ac, var(--ink)); font-weight: 700; margin-top: 2px; }
+  .hc-m { grid-column: 1; grid-row: 2; display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 11.5px; color: var(--muted); }
+  .hc-m b { color: var(--fg); font-size: 12.5px; }
+  .hc-act { grid-column: 2; grid-row: 1 / span 2; align-self: start; display: flex; flex-direction: column; gap: 6px; align-items: stretch; }
+  .hc-act .btn.small { min-height: 34px; padding: 4px 12px; font-size: 13px; }
+  .hc-rn { width: 100%; min-height: 40px; padding: 8px 10px; border: 1px solid var(--ink); border-radius: 8px; background: var(--bg); color: var(--fg); font: inherit; font-size: 15px; }
+  .fab { position: fixed; right: max(18px, env(safe-area-inset-right, 0px)); bottom: calc(22px + env(safe-area-inset-bottom, 0px)); width: 58px; height: 58px; border-radius: 50%; border: none; background: var(--ink); color: var(--ink-fg); box-shadow: 0 6px 18px rgba(28,63,148,.45); cursor: pointer; z-index: 6; display: flex; align-items: center; justify-content: center; }
+  .fab[hidden] { display: none; }
+  .hnew { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-top: 14px; }
+  .hnew h2 { margin: 0 0 12px; font-size: 20px; }
+  .hnew input, .hnew select { width: 100%; min-height: 44px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); font: inherit; }
+  .hsheets { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .hsheet { border: 1px solid var(--line); border-left: 6px solid var(--ac); border-radius: 12px; background: var(--card); padding: 12px; text-align: left; cursor: pointer; font: inherit; color: var(--fg); }
+  .hsheet[aria-pressed="true"] { border-color: var(--ac); box-shadow: 0 0 0 2px var(--ac); }
+  .hsheet b { display: block; font-size: 17px; }
+  .hsheet small { color: var(--muted); font-size: 12px; line-height: 1.35; display: block; margin-top: 2px; }
+  .hsheet .st { font-size: 12px; color: var(--ac); font-weight: 700; margin-top: 4px; }
+  .syncbar { display: flex; align-items: center; gap: 10px; width: 100%; margin: 16px 0 96px; padding: 12px 14px; border: 1px solid var(--line); border-left: 6px solid var(--ink); border-radius: 14px; background: var(--card); color: var(--ink); text-align: left; min-height: 52px; font: inherit; cursor: pointer; }
+  .syncbar b { font-size: 15px; color: var(--fg); }
+  .syncbar span { margin-left: auto; font-size: 11.5px; opacity: .7; text-align: right; color: var(--fg); }
+  .symodal { position: fixed; inset: 0; z-index: 60; background: rgba(10,20,50,.5); display: flex; align-items: flex-end; justify-content: center; }
+  .symodal .synccard { width: 100%; max-width: 560px; max-height: 92vh; overflow: auto; margin: 0; border-radius: 18px 18px 0 0; }
+  .symodal .symh { display: flex; justify-content: space-between; align-items: center; color: var(--ink); font-size: 17px; }
+  .synccard { background: var(--card); border: 1px solid var(--line); border-top: 6px solid var(--ink); border-radius: 14px; padding: 12px 16px 16px; margin-top: 4px; margin-bottom: 96px; display: flex; flex-direction: column; gap: 6px; }
+  .synccard summary { display: flex; justify-content: space-between; align-items: center; gap: 8px; cursor: pointer; min-height: 40px; color: var(--ink); font-size: 16px; }
+  .synccard summary span { font-size: 12px; opacity: .7; }
+  .synccard input[inputmode], .synccard input[type=password], .synccard input[type=url] { min-height: 44px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); width: 100%; color: var(--fg); font: inherit; }
+  .synccard .chk { display: flex; gap: 8px; align-items: center; margin-top: 6px; }
+  .synccard .actions { margin-top: 10px; }
+  .syncmsg { margin-top: 8px; font-size: 13px; color: var(--ink); min-height: 1em; }
+  .syncmsg.err { color: var(--red); }
+  .syncmsg.ok { color: var(--ok); }
+  .sykv { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; padding: 6px 0; }
+  .sykv b { margin-left: auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
 </style>
 
 <div class="wrap">
   <header class="top">
     <div class="brand">
       <img src="assets/icon-192.png" width="30" height="30" alt="TCV Mark">
-      <h1>TCV Mark - 1.0</h1>
+      <h1>TCV Mark - 1.1</h1>
     </div>
     <span class="pill" id="cfgChip"></span>
   </header>
@@ -1668,6 +1723,9 @@ h3.ph {
   <div class="card listcard" id="listCard"></div>
 
   <main>
+    <section id="v-home" class="view" hidden aria-label="Trang chủ">
+      <div id="homeCard"></div>
+    </section>
     <section id="v-scan" class="view" aria-label="Chấm bài">
       <div class="card">
         <div id="sheetSel" class="sheetsel"></div>
@@ -1741,6 +1799,8 @@ h3.ph {
     </section>
   </main>
 </div>
+
+<button type="button" class="fab" id="homeFab" aria-label="Tạo đợt chấm mới" hidden><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
 
 <nav class="tabs" aria-label="Chuyển mục">
   <div>
@@ -14161,8 +14221,10 @@ function renderPhoto(sheetImg, cfg, marks, o) {
     })
   )
     lists.active = lists.items[0].id;
+  var SYNC = null; /* Sao lưu online (1.1): khai báo trước để syncSoon() an toàn khi saveLists() chạy trong lúc nạp trang (trước khi khối sync gán giá trị). */
   function saveLists() {
     LS.set('omr.lists', lists);
+    if (typeof syncSoon === 'function') syncSoon();
   }
   function lidOf(r) {
     return r.lid || lists.items[0].id;
@@ -14205,6 +14267,7 @@ function renderPhoto(sheetImg, cfg, marks, o) {
   }
   function saveResults() {
     LS.set('omr.results2', results);
+    if (typeof syncSoon === 'function') syncSoon();
   }
   function curVer() {
     return cfg.versions[cfg.active];
@@ -14298,6 +14361,9 @@ function renderPhoto(sheetImg, cfg, marks, o) {
 
   function showTab(t) {
     tab = t;
+    document.body.classList.remove('in-home');
+    const fab = $('#homeFab');
+    if (fab) fab.hidden = true;
     $$('.view').forEach(function (v) {
       v.hidden = v.id !== 'v-' + t;
     });
@@ -18063,11 +18129,7 @@ function renderPhoto(sheetImg, cfg, marks, o) {
         );
       }).join('') +
       '</select>' +
-      '<button type="button" class="btn small" id="listNew">＋ Đợt mới</button><button type="button" class="btn small ghost" id="listRen">Đổi ' +
-      'tên</button>' +
-      (L.length > 1
-        ? '<button type="button" class="btn small ghost danger" id="listDel">Xoá đợt</button>'
-        : '') +
+      '<button type="button" class="btn small ghost" id="listBack">‹ Trang chủ</button>' +
       '<button type="button" class="btn small" id="listBk">Sao lưu</button><button type="button" class="btn small ghost" id="listRs">Khôi phục</button>' +
       '</div>';
     if (listUI === 'bk') h += bkPanelHTML();
@@ -18111,7 +18173,50 @@ function renderPhoto(sheetImg, cfg, marks, o) {
     host.innerHTML = listBar();
     bindListBar(host);
   }
+
+  /* Tao dot moi (dung chung cho thanh dot va trang chu 1.1).
+     srcId: dot nguon de sao chep dap an + danh sach (null = dot trong).
+     Doi loai phieu thi giu lai cau truc/thr cu trong thrs/structs va lay cau truc
+     mac dinh cua loai moi — dung luat tao dot hien tai cua TCV. */
+  function createList(name, sheet, srcId) {
+    const id = 'l' + Date.now().toString(36);
+    const src = srcId ? lists.items.find(function (l) { return l.id === srcId; }) : null;
+    const base = src ? (src.id === lists.active ? cfg : (src.cfg || {})) : cfg;
+    const nc = JSON.parse(JSON.stringify(base));
+    const srcSheet = base.sheet || 'f';
+    if (!src) {
+      nc.versions = [emptyVer('')];
+      nc.active = 0;
+    }
+    if (sheet !== srcSheet) {
+      nc.thrs = Object.assign({}, nc.thrs || {});
+      nc.thrs[srcSheet] = base.thr;
+      nc.structs = Object.assign({}, nc.structs || {});
+      nc.structs[srcSheet] = { n1: base.n1, n2: base.n2, n3: base.n3, p1: base.p1, p2: base.p2, p3: base.p3, pv: !!base.pv };
+      const st = DEFAULT_STRUCT[sheet], S = SHEETS[sheet];
+      nc.sheet = sheet;
+      nc.thr = nc.thrs[sheet] || 0.08;
+      nc.n1 = Math.min(st.n1, S.MAX1);
+      nc.n2 = Math.min(st.n2, S.MAX2);
+      nc.n3 = Math.min(st.n3, S.MAX3);
+      nc.p1 = st.p1;
+      nc.p2 = st.p2;
+      nc.p3 = st.p3;
+      nc.pv = false;
+      nc.versions = [emptyVer('')];
+      nc.active = 0;
+    }
+    lists.items.push({
+      id: id,
+      name: name,
+      cfg: nc,
+      students: src ? (src.students || []).map(function (s) { return Object.assign({}, s); }) : []
+    });
+    return id;
+  }
   function bindListBar(host) {
+    const bk = $('#listBack');
+    if (bk) bk.onclick = showHome;
     const renderRes = function () {
       renderListBar();
       renderResBody();
@@ -18120,23 +18225,6 @@ function renderPhoto(sheetImg, cfg, marks, o) {
       listUI = null;
       applyList(this.value);
       renderRes();
-    };
-    $('#listNew').onclick = function () {
-      listUI = 'new';
-      listSheet = cfg.sheet;
-      listDraft = '';
-      renderRes();
-      const i = $('#listName');
-      if (i) i.focus();
-    };
-    $('#listRen').onclick = function () {
-      listUI = 'ren';
-      renderRes();
-      const i = $('#listName');
-      if (i) {
-        i.focus();
-        i.select();
-      }
     };
     host.querySelectorAll('[data-ls]').forEach(function (b) {
       b.onclick = function () {
@@ -18154,27 +18242,6 @@ function renderPhoto(sheetImg, cfg, marks, o) {
     $('#listRs').onclick = function () {
       pickRestoreFile();
     };
-    const dl = $('#listDel');
-    if (dl)
-      dl.onclick = function () {
-        this.textContent = 'Chạm lần nữa để xoá đợt này';
-        this.onclick = function () {
-          const id = lists.active;
-          listRes(id).forEach(function (r) {
-            IMG.del(r.id);
-            IMG.del(r.id + 'n');
-          });
-          results = results.filter(function (r) {
-            return lidOf(r) !== id;
-          });
-          lists.items = lists.items.filter(function (l) {
-            return l.id !== id;
-          });
-          saveResults();
-          applyList(lists.items[0].id);
-          renderRes();
-        };
-      };
     const ok = $('#listOk');
     if (ok) {
       const go = function () {
@@ -18182,42 +18249,8 @@ function renderPhoto(sheetImg, cfg, marks, o) {
           ($('#listName').value || '').trim().slice(0, 40) ||
           (listUI === 'new' ? 'Đợt ' + (lists.items.length + 1) : curList().name);
         if (listUI === 'new') {
-          const id = 'l' + Date.now().toString(36),
-            cp = $('#listCopy') && $('#listCopy').checked,
-            nc = JSON.parse(JSON.stringify(cfg));
-          if (!cp) {
-            nc.versions = [emptyVer('')];
-            nc.active = 0;
-          }
-          if (listSheet !== cfg.sheet) {
-            nc.thrs = Object.assign({}, nc.thrs || {});
-            nc.thrs[cfg.sheet] = cfg.thr;
-            nc.structs = Object.assign({}, nc.structs || {});
-            nc.structs[cfg.sheet] = { n1: cfg.n1, n2: cfg.n2, n3: cfg.n3, p1: cfg.p1, p2: cfg.p2, p3: cfg.p3, pv: !!cfg.pv };
-            const st = DEFAULT_STRUCT[listSheet],
-              S = SHEETS[listSheet];
-            nc.sheet = listSheet;
-            nc.thr = nc.thrs[listSheet] || 0.08;
-            nc.n1 = Math.min(st.n1, S.MAX1);
-            nc.n2 = Math.min(st.n2, S.MAX2);
-            nc.n3 = Math.min(st.n3, S.MAX3);
-            nc.p1 = st.p1;
-            nc.p2 = st.p2;
-            nc.p3 = st.p3;
-            nc.pv = false;
-            nc.versions = [emptyVer('')];
-            nc.active = 0;
-          }
-          lists.items.push({
-            id: id,
-            name: name,
-            cfg: nc,
-            students: cp
-              ? stuList().map(function (s) {
-                  return Object.assign({}, s);
-                })
-              : []
-          });
+          const cp = $('#listCopy') && $('#listCopy').checked;
+          const id = createList(name, listSheet, cp ? lists.active : null);
           listUI = null;
           applyList(id);
           renderRes();
@@ -18523,6 +18556,192 @@ function renderPhoto(sheetImg, cfg, marks, o) {
     rsInfo = { msg: 'Đã khôi phục đợt "' + name + '" (' + imported.length + ' bài).', conflict: null };
     listUI = 'rs';
     renderRes();
+  }
+
+  /* ---------- Trang chu (TCV Mark 1.1) ---------- */
+  let homeUI = { mode: 'list', name: '', sheet: 'f', copy: '', ren: null, del: null, rn: '' };
+  function batchStat(l) {
+    const c = l.id === lists.active ? cfg : (l.cfg || {});
+    const n1 = +c.n1 || 0, n2 = +c.n2 || 0, n3 = +c.n3 || 0;
+    const p1 = +c.p1 || 0, p2 = +c.p2 || 0, p3 = +c.p3 || 0;
+    const max = Math.round((n1 * p1 + n2 * p2 + n3 * p3) * 100) / 100;
+    return {
+      sheet: SHEETS[c.sheet] ? c.sheet : 'f',
+      st: n1 + '/' + n2 + '/' + n3 + ' câu · ' + max + ' điểm',
+      res: listRes(l.id).length,
+      vers: (c.versions || []).length,
+      stu: (l.students || []).length
+    };
+  }
+  function listHasAnswers(c) {
+    return (c.versions || []).some(function (v) {
+      return (v.mcq || []).some(function (x) { return x != null; }) ||
+        (v.tf || []).some(function (row) { return (row || []).some(function (x) { return x != null; }); }) ||
+        (v.num || []).some(function (x) { return x !== '' && x != null; });
+    });
+  }
+  function lastAct(l) {
+    let t = 0;
+    results.forEach(function (r) { if (lidOf(r) === l.id && r.t > t) t = r.t; });
+    return t;
+  }
+  function showHome() {
+    document.body.classList.add('in-home');
+    $$('.view').forEach(function (v) { v.hidden = v.id !== 'v-home'; });
+    $$('.tab').forEach(function (b) { b.removeAttribute('aria-current'); });
+    homeUI.mode = 'list';
+    homeUI.ren = homeUI.del = null;
+    renderHome();
+    window.scrollTo(0, 0);
+  }
+  function openList(id, t) {
+    applyList(id);
+    showTab(t);
+  }
+  function homeCreateList() {
+    const name = (homeUI.name || '').trim().slice(0, 40) || 'Đợt ' + (lists.items.length + 1);
+    const id = createList(name, homeUI.sheet, homeUI.copy || null);
+    homeUI.mode = 'list';
+    homeUI.copy = '';
+    openList(id, 'key');
+  }
+  function renderHome() {
+    const host = $('#homeCard');
+    if (!host) return;
+    const fab = $('#homeFab');
+    if (fab) {
+      fab.hidden = homeUI.mode === 'new';
+      fab.onclick = function () { homeUI.mode = 'new'; homeUI.sheet = cfg.sheet; homeUI.copy = ''; renderHome(); };
+    }
+    let h = '';
+    if (homeUI.mode === 'new') {
+      if (!SHEETS[homeUI.sheet]) homeUI.sheet = 'f';
+      h +=
+        '<div class="hnew"><h2>Đợt chấm mới</h2>' +
+        '<label class="lbl" for="hnName">Tên đợt chấm</label>' +
+        '<input id="hnName" maxlength="40" placeholder="Ví dụ: 12A1 · Giữa kì I" value="' +
+        esc(homeUI.name) +
+        '">' +
+        '<div class="lbl" style="margin-top:12px">Chọn loại phiếu (cố định cho cả đợt, tránh nhầm khi chấm)</div><div class="hsheets">' +
+        ['f', 't', 'm', 'e']
+          .map(function (id) {
+            const S = SHEETS[id], st = DEFAULT_STRUCT[id];
+            const mx = Math.round((st.n1 * st.p1 + st.n2 * st.p2 + st.n3 * st.p3) * 100) / 100;
+            return (
+              '<button type="button" class="hsheet" data-hs="' + id + '" aria-pressed="' + (homeUI.sheet === id) + '" style="--ac:' +
+              ({ f: '#1c3f94', t: '#0e8a5f', m: '#d9730d', e: '#7a3fc4' })[id] + '"><b>' + id.toUpperCase() + '</b><small>' + esc(S.name) + '</small><div class="st">' + st.n1 + '/' + st.n2 + '/' + st.n3 + ' câu · ' + mx + ' điểm</div></button>'
+            );
+          })
+          .join('') +
+        '</div>';
+      const same = lists.items.filter(function (l) {
+        const c = l.id === lists.active ? cfg : (l.cfg || {});
+        return (c.sheet || 'f') === homeUI.sheet;
+      });
+      if (same.length)
+        h +=
+          '<label class="lbl" for="hnCopy" style="margin-top:12px">Sao chép đáp án và danh sách lớp từ đợt (tuỳ chọn)</label><select id="hnCopy"><option value="">Không sao chép, tạo đợt trống</option>' +
+          same
+            .map(function (l) {
+              return '<option value="' + l.id + '"' + (homeUI.copy === l.id ? ' selected' : '') + '>' + esc(l.name) + '</option>';
+            })
+            .join('') +
+          '</select>';
+      h +=
+        '<div class="actions" style="margin-top:14px"><button type="button" class="btn primary" id="hnOk">Tạo đợt chấm</button><button type="button" class="btn ghost" id="hnNo">Huỷ</button></div></div>';
+      host.innerHTML = h;
+      $('#hnName').oninput = function () { homeUI.name = this.value; };
+      $$('[data-hs]', host).forEach(function (b) {
+        b.onclick = function () {
+          homeUI.sheet = b.dataset.hs;
+          if (homeUI.copy) homeUI.copy = '';
+          renderHome();
+        };
+      });
+      const cp = $('#hnCopy');
+      if (cp) cp.onchange = function () { homeUI.copy = this.value; };
+      $('#hnNo').onclick = function () { homeUI.mode = 'list'; renderHome(); };
+      $('#hnOk').onclick = homeCreateList;
+      $('#hnName').onkeydown = function (e) { if (e.key === 'Enter') homeCreateList(); };
+      return;
+    }
+    h +=
+      '<div class="home-head"><h2>Các đợt chấm</h2><p class="hint">Mỗi đợt có phiếu, đáp án, danh sách lớp và kết quả riêng. Chạm vào một đợt để mở, hoặc bấm dấu + để tạo đợt mới.</p></div><div class="hlist">';
+    lists.items
+      .map(function (l, i) { return { l: l, i: i, a: lastAct(l) }; })
+      .sort(function (x, y) { return y.a - x.a || x.i - y.i; })
+      .forEach(function (o) {
+        const l = o.l, t = batchStat(l), ren = homeUI.ren === l.id;
+        h +=
+          '<div class="hcard' + (l.id === lists.active ? ' cur' : '') + '" data-sh="' + t.sheet + '" data-open="' + l.id + '"><div class="hc-top"><span class="hc-ico">' + t.sheet.toUpperCase() + '</span><div class="hc-main">' +
+          (ren
+            ? '<input class="hc-rn" id="hcRn" maxlength="40" value="' + esc(homeUI.rn) + '">'
+            : '<div class="hc-t">' + esc(l.name) + '</div>') +
+          '<div class="hc-s">Phiếu ' + t.sheet.toUpperCase() + ' · ' + t.st + '</div>' +
+          (l.id === lists.active ? '<div class="hc-cur">● Đợt đang mở</div>' : '') +
+          '</div></div><div class="hc-m"><span><b>' + t.res + '</b> bài đã chấm</span><span><b>' + t.vers + '</b> mã đề</span><span><b>' + t.stu + '</b> thí sinh</span></div><div class="hc-act">' +
+          (ren
+            ? '<button type="button" class="btn small primary" data-rok="' + l.id + '">Lưu tên</button><button type="button" class="btn small ghost" data-rno="1">Huỷ</button>'
+            : '<button type="button" class="btn small ghost" data-ren="' + l.id + '">Đổi tên</button>' +
+              (lists.items.length > 1
+                ? '<button type="button" class="btn small ghost danger" data-del="' + l.id + '">' + (homeUI.del === l.id ? 'Chạm lần nữa để xoá' : 'Xoá') + '</button>'
+                : '')) +
+          '</div></div>';
+      });
+    h += '</div>' + syncBarHTML();
+    host.innerHTML = h;
+    $('#syOpen').onclick = syncOpen;
+    $$('[data-open]', host).forEach(function (c) {
+      c.onclick = function (e) {
+        if (e.target.closest('button') || e.target.closest('input')) return;
+        const id = c.dataset.open;
+        const l2 = lists.items.find(function (x) { return x.id === id; });
+        const c2 = id === lists.active ? cfg : (l2.cfg || {});
+        openList(id, listRes(id).length || listHasAnswers(c2) ? 'scan' : 'key');
+      };
+    });
+    $$('[data-ren]', host).forEach(function (b) {
+      b.onclick = function () {
+        const l = lists.items.find(function (x) { return x.id === b.dataset.ren; });
+        homeUI.ren = l.id;
+        homeUI.rn = l.name;
+        homeUI.del = null;
+        renderHome();
+        const i = $('#hcRn');
+        if (i) { i.focus(); i.select(); }
+      };
+    });
+    const saveRn = function (id) {
+      const l = lists.items.find(function (x) { return x.id === id; }),
+        v = ($('#hcRn').value || '').trim().slice(0, 40);
+      if (l && v) l.name = v;
+      homeUI.ren = null;
+      saveLists();
+      renderChip();
+      renderHome();
+    };
+    $$('[data-rok]', host).forEach(function (b) { b.onclick = function () { saveRn(b.dataset.rok); }; });
+    const rn = $('#hcRn');
+    if (rn) rn.onkeydown = function (e) { if (e.key === 'Enter') saveRn(homeUI.ren); };
+    $$('[data-rno]', host).forEach(function (b) { b.onclick = function () { homeUI.ren = null; renderHome(); }; });
+    $$('[data-del]', host).forEach(function (b) {
+      b.onclick = function () {
+        const id = b.dataset.del;
+        if (homeUI.del !== id) { homeUI.del = id; renderHome(); return; }
+        const k = syncKnown();
+        k.add(id);
+        listRes(id).forEach(function (r) { k.add(r.id); });
+        LS.set('omr.sync.known', Array.from(k));
+        listRes(id).forEach(function (r) { IMG.del(r.id); IMG.del(r.id + 'n'); });
+        results = results.filter(function (r) { return lidOf(r) !== id; });
+        lists.items = lists.items.filter(function (l) { return l.id !== id; });
+        saveResults();
+        if (lists.active === id) applyList(lists.items[0].id);
+        saveLists();
+        homeUI.del = null;
+        renderHome();
+      };
+    });
   }
   function renderRes() {
     renderListBar();
@@ -20699,10 +20918,347 @@ function renderPhoto(sheetImg, cfg, marks, o) {
     renderKey();
   }
 
+
+  /* ---------- Sao luu online (TCV Mark 1.1) ----------
+     Co che: Apps Script do thay co tu deploy (khong OAuth truc tiep).
+     Dong bo toan bo JSON {v:1, savedAt, lists, results} + bang de doc tung dot
+     len Google Sheet; anh bai thi (tuy chon) len Drive qua Apps Script.
+     Chi bo sung, khong xoa gi tren may; bai/dot da xoa tren may khong bi keo lai
+     nho omr.sync.known. Loi mang/mat khau khong chan cham bai. */
+  SYNC = { c: LS.get('omr.sync', null) || { url: '', tok: '', img: true }, busy: false, msg: '', err: false, t: null, rep: false, off: false, ran: 0, hash: LS.get('omr.sync.hash', ''), last: LS.get('omr.sync.last', 0) };
+  function syncSaveCfg() { LS.set('omr.sync', SYNC.c); }
+  function syncOk() { return /^https:\/\/script\.google\.com\/.+\/exec$/.test((SYNC.c.url || '').trim()) && !!SYNC.c.tok; }
+  function syncMsg(m, err) {
+    SYNC.msg = m;
+    SYNC.err = !!err;
+    const e = $('#syncMsg');
+    if (e) {
+      e.textContent = m;
+      e.className = 'syncmsg' + (err ? ' err' : ' ok');
+    }
+    if (document.body.classList.contains('in-home')) renderHome();
+  }
+  function syncBusy(b) {
+    $$('.syncbtn').forEach(function (x) {
+      x.disabled = b;
+      x.textContent = b ? 'Đang đồng bộ…' : x.dataset.t || 'Đồng bộ ngay';
+    });
+  }
+  function syncCall(body) {
+    const ctl = new AbortController();
+    const to = setTimeout(function () { ctl.abort(); }, 120000);
+    return fetch(SYNC.c.url.trim(), {
+      method: 'POST',
+      mode: 'cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(Object.assign({ tok: SYNC.c.tok }, body)),
+      signal: ctl.signal
+    })
+      .then(function (r) { return r.json(); })
+      .catch(function (e) {
+        if (String((e && e.name) || e) === 'AbortError') return { ok: false, err: 'TIMEOUT' };
+        throw e;
+      })
+      .finally(function () { clearTimeout(to); });
+  }
+  function syncErr(e) {
+    SYNC.err = true;
+    syncMsg(e, true);
+    syncBar();
+    if (SYNC.rep) {
+      SYNC.rep = false;
+      syncBar();
+    }
+  }
+  function blobB64(b) {
+    return new Promise(function (res, rej) {
+      const fr = new FileReader();
+      fr.onload = function () { res(String(fr.result).split(',')[1] || ''); };
+      fr.onerror = rej;
+      fr.readAsDataURL(b);
+    });
+  }
+  function b64Blob(d) {
+    const bin = atob(d), u = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    return new Blob([u], { type: 'image/jpeg' });
+  }
+  /* Bang de doc cho tung dot: dung thu tu cot ket qua TCV da khoa. */
+  function syncTables() {
+    return lists.items.map(function (l) {
+      const rs = results.filter(function (r) { return lidOf(r) === l.id; });
+      rs.sort(function (a, b) { return a.t - b.t; });
+      const cnt = [0, 0, 0];
+      rs.forEach(function (r) {
+        const an = r.ans || {};
+        ['p1', 'p2', 'p3'].forEach(function (k, i) { cnt[i] = Math.max(cnt[i], (an[k] || []).length); });
+      });
+      const rows = [['STT', 'SBD', 'Họ tên', 'Ngày sinh', 'Khối', 'Lớp', 'Phòng thi', 'Mã đề', 'Tổng điểm', 'Phần I', 'Phần II', 'Phần III', 'Điểm tối đa', 'Thời gian']];
+      ['I', 'II', 'III'].forEach(function (nm, i) {
+        for (let q = 1; q <= cnt[i]; q++) rows[0].push('Phần ' + nm + ' - Câu ' + q);
+      });
+      rs.forEach(function (r, ix) {
+        const p = r.parts || ['', '', ''], x = stuOf(r.sbd), an = r.ans || {};
+        const row = [ix + 1, String(r.sbd == null ? '' : r.sbd), x ? x.name || '' : '', x ? x.dob || '' : '', x ? x.grade || '' : '', x ? x.cls || '' : '', x ? x.room || '' : '', String(r.md == null ? '' : r.md), r.total, p[0], p[1], p[2], r.max, new Date(r.t).toLocaleString('vi-VN')];
+        for (let q = 0; q < cnt[0]; q++) row.push(((an.p1 && an.p1[q]) || []).map(function (o) { return LET[o]; }).join(''));
+        for (let q = 0; q < cnt[1]; q++) row.push(((an.p2 && an.p2[q]) || []).map(function (z) { return z === 'X' ? '?' : z || '-'; }).join(''));
+        for (let q = 0; q < cnt[2]; q++) row.push((an.p3 && an.p3[q]) || '');
+        rows.push(row);
+      });
+      if ((l.students || []).length) {
+        rows.push([]);
+        rows.push(['DANH SÁCH THÍ SINH']);
+        rows.push(['SBD', 'Họ tên', 'Ngày sinh', 'Khối', 'Lớp', 'Phòng thi']);
+        l.students.forEach(function (x) {
+          rows.push([String(x.k == null ? '' : x.k), x.name || '', x.dob || '', x.grade || '', x.cls || '', x.room || '']);
+        });
+      }
+      return { name: l.name, rows: rows };
+    });
+  }
+  async function syncImages(push) {
+    try {
+      if (push) {
+        const todo = [];
+        results.forEach(function (r) {
+          if (r.img) todo.push(r);
+          if (r.nm) todo.push({ id: r.id + 'n', rid: r.id });
+        });
+        const miss = (await syncCall({ action: 'imgs' })).ids || [];
+        let n = 0;
+        for (const it of todo) {
+          if (miss.indexOf(it.id) > -1) continue;
+          const b = await IMG.get(it.id);
+          if (!b) continue;
+          const d = await blobB64(b);
+          const rs = await syncCall({ action: 'putimg', id: it.id, data: d });
+          if (rs && rs.ok) n++;
+        }
+        return n;
+      }
+      const all = (await syncCall({ action: 'imgs' })).ids || [];
+      let n = 0;
+      for (const id of all) {
+        if (!/n$/.test(id) && !results.some(function (r) { return r.id === id; })) continue;
+        if (await IMG.get(id)) continue;
+        const rs = await syncCall({ action: 'getimg', id: id });
+        if (rs && rs.data) {
+          await IMG.put(b64Blob(rs.data), id);
+          n++;
+        }
+      }
+      return n;
+    } catch (e) {
+      return -1;
+    }
+  }
+  function syncHash(t) {
+    let h1 = 0xdeadbeef ^ 0, h2 = 0x41c6ce57 ^ 0;
+    for (let i = 0, ch; i < t.length; i++) {
+      ch = t.charCodeAt(i);
+      h1 = Math.imul(h1 ^ ch, 2654435761);
+      h2 = Math.imul(h2 ^ ch, 1597334677);
+    }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507);
+    h1 ^= Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507);
+    h2 ^= Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return (h2 >>> 0).toString(16) + (h1 >>> 0).toString(16);
+  }
+  function syncKnown() {
+    let s = LS.get('omr.sync.known', null);
+    if (s) return new Set(s);
+    s = new Set();
+    lists.items.forEach(function (l) { s.add(l.id); });
+    results.forEach(function (r) { s.add(r.id); });
+    LS.set('omr.sync.known', Array.from(s));
+    return s;
+  }
+  function syncBar() {
+    const e = $('#syOpen span');
+    if (e) e.textContent = syncStatus();
+  }
+  function syncStatus() {
+    if (!syncOk()) return 'Chưa kết nối';
+    if (SYNC.busy) return 'Đang đồng bộ…';
+    if (SYNC.err) return 'Lỗi · ' + SYNC.msg;
+    if (SYNC.last) return 'Đã đồng bộ ' + new Date(SYNC.last).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) + ' · ' + new Date(SYNC.last).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit' });
+    return 'Đã kết nối';
+  }
+  async function syncRun(force, mode) {
+    if (SYNC.busy || !syncOk() || (typeof navigator !== 'undefined' && navigator.onLine === false)) return;
+    if (!force && Date.now() - SYNC.ran < 15000) return;
+    SYNC.busy = true;
+    syncBusy(true);
+    try {
+      const ping = await syncCall({ action: 'ping' });
+      if (!ping || ping.ok !== true) return syncErr('Không kết nối được Apps Script (kiểm tra địa chỉ /exec và mật khẩu).');
+      SYNC.ran = Date.now();
+      const hash = syncHash(JSON.stringify({ lists: lists, results: results }));
+      let data = null;
+      if (!force && hash === SYNC.hash) {
+        const res = await syncCall({ action: 'load', hash: hash });
+        if (res && res.ok === true) data = res.data;
+        else if (res && res.ok === false && res.err === 'NOT_MODIFIED') data = null;
+        else if (res && res.ok === false) return syncErr(res.err || 'Lỗi tải từ Drive.');
+      } else {
+        const res = await syncCall({ action: 'load' });
+        if (res && res.ok === true) data = res.data;
+        else if (res && res.ok === false) return syncErr(res.err || 'Lỗi tải từ Drive.');
+      }
+      let addL = 0, addR = 0;
+      const know = syncKnown();
+      if (data) {
+        const cl = (data.lists && data.lists.items) || [],
+          cr = data.results || [];
+        let activeReplaced = false;
+        cl.forEach(function (l) {
+          const i = lists.items.findIndex(function (x) { return x.id === l.id; });
+          if (i < 0 && !know.has(l.id)) { lists.items.push(l); addL++; }
+          else if (i >= 0 && !results.some(function (r) { return lidOf(r) === l.id; }) && !(lists.items[i].students || []).length) {
+            lists.items[i] = l;
+            if (l.id === lists.active) activeReplaced = true;
+            addL++;
+          }
+        });
+        cr.forEach(function (r) {
+          if (know.has(r.id)) return;
+          if (!results.some(function (x) { return x.id === r.id; })) { results.push(r); addR++; }
+        });
+        cl.forEach(function (l) { know.add(l.id); });
+        cr.forEach(function (r) { know.add(r.id); });
+        LS.set('omr.sync.known', Array.from(know));
+        if (!lists.items.some(function (l) { return l.id === lists.active; })) lists.active = lists.items[0].id;
+        if (addL || addR) {
+          saveLists();
+          saveResults();
+          if (activeReplaced) applyList(lists.active);
+        }
+      }
+      const sv = await syncCall({ action: 'save', data: { lists: lists, results: results }, tables: syncTables() });
+      if (!sv || sv.ok !== true) return syncErr((sv && sv.err) || 'Lỗi lưu lên Drive.');
+      if (SYNC.c.img) {
+        const im = await syncImages(true);
+        if (im < 0) return;
+      }
+      SYNC.hash = hash;
+      SYNC.last = Date.now();
+      LS.set('omr.sync.hash', SYNC.hash);
+      LS.set('omr.sync.last', SYNC.last);
+      syncBar();
+      syncMsg('Đã đồng bộ lên Drive.');
+      if (addL || addR) {
+        if (document.body.classList.contains('in-home')) renderHome();
+        else if (tab === 'res') { try { renderResBody(); } catch (e) {} }
+        else if (tab === 'stu') { try { renderStu(); } catch (e) {} }
+      }
+    } catch (e) {
+      syncErr(e.message || 'Lỗi kết nối.');
+    } finally {
+      SYNC.busy = false;
+      syncBusy(false);
+      syncBar(); /* Cap nhat trang thai cuoi (het "Dang dong bo…", hien Loi/Da dong bo). */
+    }
+  }
+  function syncSoon() {
+    if (!SYNC || SYNC.busy || !syncOk()) return;
+    clearTimeout(SYNC.t);
+    SYNC.t = setTimeout(function () { syncRun(false); }, 20000);
+  }
+  window.addEventListener('online', function () { SYNC.off = false; syncRun(true); });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) SYNC.off = true;
+    else if (SYNC.off) { SYNC.off = false; syncRun(true); }
+  });
+  setTimeout(syncRun, 4000);
+  function syncBarHTML() {
+    return '<button type="button" class="syncbar" id="syOpen"><b>☁ Sao lưu online</b><span>' + esc(syncStatus()) + '</span></button>';
+  }
+  function syncCardHTML() {
+    let h = '';
+    if (!syncOk()) {
+      h +=
+        '<label class="lbl" for="syUrl">Địa chỉ web app (Apps Script, kết thúc bằng /exec)</label><input id="syUrl" type="url" inputmode="url" placeholder="https://script.google.com/macros/s/…/exec" value="' +
+        esc(SYNC.c.url) +
+        '">' +
+        '<label class="lbl" for="syTok" style="margin-top:10px">Mật khẩu đồng bộ (do thầy/cô tự đặt trong Code.gs)</label><input id="syTok" type="password" inputmode="text" autocomplete="off" placeholder="Nhập mật khẩu đồng bộ" value="' +
+        esc(SYNC.c.tok) +
+        '">' +
+        '<div class="chk"><input type="checkbox" id="syImg"' + (SYNC.c.img ? ' checked' : '') + '><label for="syImg">Đồng bộ cả ảnh bài thi</label></div>' +
+        '<div class="hint">Ai có địa chỉ và mật khẩu này đều xem/sửa được dữ liệu. Giữ kín như mật khẩu, không gửi cho người khác. Dữ liệu nằm trên Google Sheet/Drive của chính thầy/cô, không qua máy chủ của tác giả.</div>' +
+        '<div class="actions"><button type="button" class="btn primary syncbtn" id="sySave" data-t="Kết nối và đồng bộ ngay">Kết nối và đồng bộ ngay</button><button type="button" class="btn ghost" id="syClose">Đóng</button></div>';
+    } else {
+      h +=
+        '<div class="sykv"><span>Trạng thái</span><b>' + esc(syncStatus()) + '</b></div>' +
+        '<div class="sykv"><span>Địa chỉ</span><b>' + esc(SYNC.c.url) + '</b></div>' +
+        '<div class="sykv"><span>Ảnh bài thi</span><b>' + (SYNC.c.img ? 'Có đồng bộ' : 'Không đồng bộ') + '</b></div>' +
+        '<div class="hint">Đã kết nối. Bài chấm, đáp án và danh sách lớp tự lưu lên Google Sheet, không cần bấm gì thêm.</div>' +
+        '<div class="chk"><input type="checkbox" id="syImg"' + (SYNC.c.img ? ' checked' : '') + '><label for="syImg">Đồng bộ cả ảnh bài thi</label></div>' +
+        '<div class="actions"><button type="button" class="btn primary syncbtn" id="sySave" data-t="Đồng bộ ngay">Đồng bộ ngay</button><button type="button" class="btn ghost" id="syDown">Tải lại từ Drive</button></div>' +
+        '<div class="actions"><button type="button" class="btn ghost" id="syDisc">Ngắt kết nối</button><button type="button" class="btn ghost" id="syClose">Đóng</button></div>';
+    }
+    return h;
+  }
+  function syncOpen() {
+    const m = document.createElement('div');
+    m.className = 'symodal';
+    m.innerHTML =
+      '<div class="synccard"><div class="symh"><b>Sao lưu online</b><button type="button" class="btn small ghost" id="syClose">✕</button></div><div id="syncBody">' +
+      syncCardHTML() +
+      '</div><div class="syncmsg' + (SYNC.err ? ' err' : '') + '" id="syncMsg">' + esc(SYNC.msg || '') + '</div>' +
+      '<details><summary><b>Hướng dẫn cài đặt</b><span>Mở để xem</span></summary><div class="hint" style="white-space:pre-line">1) Mở Google Drive → Mới → Thêm → Google Apps Script.\n2) Dán nội dung file Code.gs kèm theo bản này, lưu lại.\n3) Deploy → New deployment → loại Web app → Execute as: Me → Who has access: Anyone → Deploy, rồi sao chép địa chỉ /exec.\n4) Mật khẩu đồng bộ là mật khẩu thầy/cô tự đặt trong Code.gs (mở file Code.gs ra xem và đổi trước khi deploy).\n5) Dán địa chỉ + mật khẩu vào đây rồi bấm Kết nối.</div></details></div>';
+    document.body.appendChild(m);
+    const draw = function () {
+      const b = m.querySelector('#syncBody');
+      if (b) {
+        b.innerHTML = syncCardHTML();
+        syncBind(m, draw, close);
+      }
+    };
+    const close = function () { m.remove(); syncBar(); };
+    syncBind(m, draw, close);
+    m.querySelector('#syClose').onclick = close;
+    m.onclick = function (e) { if (e.target === m) close(); };
+  }
+  function syncBind(m, draw, close) {
+    const u = m.querySelector('#syUrl'), p = m.querySelector('#syTok'), g = m.querySelector('#syImg');
+    if (u) u.oninput = function () { SYNC.c.url = this.value; syncSaveCfg(); };
+    if (p) p.oninput = function () { SYNC.c.tok = this.value; syncSaveCfg(); };
+    if (g) g.onchange = function () { SYNC.c.img = this.checked; syncSaveCfg(); };
+    const sv = m.querySelector('#sySave');
+    if (sv) sv.onclick = function () {
+      if (!syncOk()) return syncMsg('Địa chỉ phải kết thúc bằng /exec và phải nhập mật khẩu.', true);
+      syncMsg('Đang kiểm tra kết nối…');
+      SYNC.rep = true;
+      syncRun(true);
+    };
+    const dl = m.querySelector('#syDown');
+    if (dl) dl.onclick = function () {
+      this.textContent = 'Chạm lần nữa để tải lại từ Drive';
+      this.onclick = function () { SYNC.rep = true; syncMsg('Đang tải lại từ Drive…'); syncRun(true, 'pull'); };
+    };
+    const dc = m.querySelector('#syDisc');
+    if (dc) dc.onclick = function () {
+      this.textContent = 'Chạm lần nữa để ngắt kết nối';
+      this.onclick = function () {
+        SYNC.c.url = '';
+        SYNC.c.tok = '';
+        syncSaveCfg();
+        SYNC.last = 0;
+        SYNC.hash = '';
+        LS.set('omr.sync.last', 0);
+        LS.set('omr.sync.hash', '');
+        close();
+        renderHome();
+        syncMsg('Đã ngắt kết nối. Dữ liệu trên máy vẫn còn nguyên.');
+      };
+    };
+  }
   /* ---------- Khởi động ---------- */
   renderSheetSel();
   renderChip();
   renderScan();
+  showHome();
   const first = function () {
     if (!scan)
       runPhoto(function () {
@@ -20758,7 +21314,12 @@ function renderPhoto(sheetImg, cfg, marks, o) {
       scan = s;
     },
     renderScan: renderScan,
-    autoSave: autoSave
+    autoSave: autoSave,
+    showHome: showHome,
+    renderHome: renderHome,
+    syncRun: syncRun,
+    syncTables: syncTables,
+    syncOk: syncOk
   };
 })();
 
