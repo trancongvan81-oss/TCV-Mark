@@ -4,14 +4,16 @@ Quy trình chấm trắc nghiệm theo lô: scan toàn bộ phiếu (điện tho
 phòng thành một file PDF, hoặc máy scan từng phiếu) → up Google Drive → trợ
 lý chấm với rà soát đối chiếu 1-1 từng ô tô → trả Excel kết quả + PDF/ảnh
 bài chấm (khoanh xanh ô đúng, đỏ ô sai, vàng ô đáp án đúng chưa tô, dấu điểm
-mực đỏ ở góc trên-trái phiếu).
+mực đỏ ở góc trên-trái phiếu, hoặc ghi vào ô "Điểm" có sẵn nếu mẫu có).
 
 - `QUY_TRINH_CHAM_LO.md` — văn bản quy trình đã chốt (đọc file này trước).
 - `cham_lo.py` — công cụ máy móc: nạp đáp án (`key`), kiểm ảnh (`qc`), đối
   chiếu hai lượt đọc 1-1 (`compare`), chấm + xuất Excel thống kê/biểu đồ/rà
   soát/bất thường (`score`).
-- `ve_bai_cham.py` — vẽ ảnh bài chấm + dấu điểm, gộp PDF cả phòng đúng thứ
-  tự trang file scan. Mặc định mẫu F; mẫu khác truyền
+- `ve_bai_cham.py` — vẽ ảnh bài chấm + dấu điểm, gộp PDF bài chấm cả phòng sắp xếp
+  theo SBD tăng dần (scan lộn xộn vẫn trả đúng thứ tự SBD; trang
+  REVIEW/trùng quét đóng dấu CHỜ DUYỆT/TRÙNG QUÉT xếp cuối, đủ số trang
+  như file scan). Mặc định mẫu F; mẫu khác truyền
   `geo="mau-phieu/hinh_hoc_<mẫu>.json"` (hoặc `load_geo(...)`) — đã tích hợp
   và kiểm chứng vẽ khoanh/dấu điểm trên mẫu M.2025.40.8.6 (phiếu giả lập
   12/4/6, 8,50 điểm, khoanh khớp từng ô; hồi quy mẫu F không đổi). Số câu
