@@ -7,8 +7,10 @@ Thiết kế Owner đề xuất: ô tô đúng khoanh xanh, ô tô sai khoanh đ
 đúng học sinh chưa tô tô vàng; ghi điểm từng phần + tổng điểm để trả bài
 bằng ảnh chấm.
 
-Hình học mẫu F lấy từ TCV Mark (SHEET_F, đơn vị mm, phiếu 208x297).
-Căn ảnh bằng 4 ô vuông đen góc phiếu -> phép biến đổi phối cảnh mm -> pixel.
+Hình học mẫu F lấy từ TCV Mark (SHEET_F, đơn vị mm, phiếu 208x297); mẫu
+khác nạp từ JSON hiệu chuẩn trong mau-phieu/ (load_geo), ví dụ mẫu
+M.2025.40.8.6 đã chấm 529 bài. Căn ảnh bằng 4 ô vuông đen góc phiếu ->
+phép biến đổi phối cảnh mm -> pixel.
 """
 import json
 
@@ -31,6 +33,48 @@ GEO_F = {
     "P3_DASH": 217.09, "P3_COMMA": 222.7,
     "P3_D": [228.28, 233.77, 239.37, 244.96, 250.52, 256.1, 261.68, 267.25, 272.79, 278.39],
 }
+
+def _normalize_geo(geo):
+    """Chuẩn hoá hình học về một dạng duy nhất để vẽ:
+    CORNERS 4 ô vuông góc [trái-trên, phải-trên, phải-dưới, trái-dưới] (mm),
+    P1[câu] = 4 tâm ô A-D, P2[câu][ý] = 2 tâm ô Đúng/Sai,
+    P3[câu] = khung [x0, y0, x1, y1] quanh khối câu, STAMP = khung dấu điểm.
+    Nhận cả GEO_F (trích từ TCV Mark) lẫn JSON hiệu chuẩn mẫu mới
+    (mau-phieu/hieu_chuan_mau.py xuất, ví dụ hinh_hoc_M2025_40_8_6.json)."""
+    if isinstance(geo, str):
+        with open(geo, encoding="utf-8") as f:
+            geo = json.load(f)
+    if "P1" in geo:
+        return geo
+    stamp = [13, 6.5, 52, 19.5]  # khoảng trống góc trên-trái, Owner chốt 20/12
+    if "p1" in geo:  # JSON hiệu chuẩn từ PDF mẫu trắng
+        cs = geo["corners_mm"]
+        corners = [min(cs, key=lambda p: p[0] + p[1]),
+                   max(cs, key=lambda p: p[0] - p[1]),
+                   max(cs, key=lambda p: p[0] + p[1]),
+                   min(cs, key=lambda p: p[0] - p[1])]
+        p3 = []
+        for blk in geo["p3"]:
+            xs = [c[0] for row in blk["digits"] for c in row] + [blk["dash"][0]]
+            p3.append([min(xs) - 4.2, blk["dash"][1] - 5.5,
+                       max(xs) + 4.2, blk["digits"][-1][0][1] + 4.5])
+        return {"CORNERS": corners, "RB": 1.45, "STAMP": stamp,
+                "P1": geo["p1"], "P2": geo["p2"], "P3": p3}
+    # GEO_F: P1 4 khối x 10 hàng, P2 từng cặp cột Đúng/Sai, P3 lưới chữ số
+    p1 = [[[x, geo["P1_Y"][row]] for x in blk]
+          for blk in geo["P1_X"] for row in range(len(geo["P1_Y"]))]
+    p2 = [[[[pair[0], y], [pair[1], y]] for y in geo["P2_Y"]]
+          for pair in geo["P2_X"]]
+    p3 = [[xs[0] - 4.2, geo["P3_DASH"] - 5.5, xs[3] + 4.2,
+           geo["P3_D"][-1] + 4.5] for xs in geo["P3_X"]]
+    return {"CORNERS": geo["CORNERS"], "RB": geo["RB"], "STAMP": stamp,
+            "P1": p1, "P2": p2, "P3": p3}
+
+
+def load_geo(path):
+    """Nạp hình học mẫu phiếu từ file JSON hiệu chuẩn (mau-phieu/*.json)."""
+    return _normalize_geo(path)
+
 
 GREEN = (22, 163, 74)
 RED = (220, 38, 38)
@@ -91,7 +135,17 @@ def font(size, bold=True):
 def draw_graded(img_path, sheet, key_code, score, out_path, geo=GEO_F,
                 score_mode="stamp"):
     """score_mode: 'stamp' ghi điểm mực đỏ ngay trên phiếu (giữ nguyên kích
-    thước ảnh, hợp file PDF cả phòng); 'band' dải điểm trên đầu ảnh."""
+    thước ảnh, hợp file PDF cả phòng); 'band' dải điểm trên đầu ảnh.
+    geo: GEO_F, dict JSON hiệu chuẩn, hoặc đường dẫn file JSON hình học
+    (ví dụ mau-phieu/hinh_hoc_M2025_40_8_6.json)."""
+    geo = _normalize_geo(geo)
+    for phan, khoa, n in (("Phần I", "P1", len(sheet["p1"])),
+                          ("Phần II", "P2", len(sheet["p2"])),
+                          ("Phần III", "P3", len(sheet["p3"]))):
+        cap = len(geo[khoa])
+        if n > cap:
+            raise ValueError("%s có %d câu, vượt sức chứa %d câu của mẫu phiếu"
+                             % (phan, n, cap))
     img = Image.open(img_path).convert("RGB")
     corners_px = detect_corners(img)
     H = homography(geo["CORNERS"], corners_px)
@@ -116,40 +170,38 @@ def draw_graded(img_path, sheet, key_code, score, out_path, geo=GEO_F,
 
     # Phần I
     for q, (ans, k) in enumerate(zip(sheet["p1"], key_code["p1"])):
-        blk, row = divmod(q, 10)
-        xs, y = geo["P1_X"][blk], geo["P1_Y"][row]
+        cells = geo["P1"][q]
         marked = list(ans) if ans else []
         if marked == [k]:
-            ring(xs["ABCD".index(k)], y, GREEN)
+            ring(*cells["ABCD".index(k)], GREEN)
         else:
             for m in marked:
-                ring(xs["ABCD".index(m)], y, RED)
-            yellow(xs["ABCD".index(k)], y)
+                ring(*cells["ABCD".index(m)], RED)
+            yellow(*cells["ABCD".index(k)])
 
     # Phần II
     for q, (row_ans, krow) in enumerate(zip(sheet["p2"], key_code["p2"])):
-        xs = geo["P2_X"][q]
         for i, (a, k) in enumerate(zip(row_ans, krow)):
-            y = geo["P2_Y"][i]
+            cells = geo["P2"][q][i]
             ki = 0 if k == "D" else 1
             if a == k:
-                ring(xs[ki], y, GREEN)
+                ring(*cells[ki], GREEN)
             elif a in ("D", "S"):
-                ring(xs[0 if a == "D" else 1], y, RED)
-                yellow(xs[ki], y)
+                ring(*cells[0 if a == "D" else 1], RED)
+                yellow(*cells[ki])
             elif a == "X":
-                ring(xs[0], y, RED)
-                ring(xs[1], y, RED)
-                yellow(xs[ki], y)
+                ring(*cells[0], RED)
+                ring(*cells[1], RED)
+                yellow(*cells[ki])
             else:  # bỏ trống
-                yellow(xs[ki], y)
+                yellow(*cells[ki])
 
     # Phần III: khung quanh khối câu + nhãn đáp án đúng khi sai
     from cham_lo import parse_num
     for q, (ans, k) in enumerate(zip(sheet["p3"], key_code["p3"])):
-        xs = geo["P3_X"][q]
-        x0, y0 = apply_h(H, xs[0] - 4.2, geo["P3_DASH"] - 5.5)
-        x1, y1 = apply_h(H, xs[3] + 4.2, geo["P3_D"][-1] + 4.5)
+        bx0, by0, bx1, by1 = geo["P3"][q]
+        x0, y0 = apply_h(H, bx0, by0)
+        x1, y1 = apply_h(H, bx1, by1)
         va, vb = parse_num(ans), parse_num(k)
         ok = va is not None and vb is not None and va == vb
         d.rounded_rectangle([x0, y0, x1, y1], radius=int(1.2 * scale),
@@ -175,8 +227,8 @@ def draw_graded(img_path, sheet, key_code, score, out_path, geo=GEO_F,
         # nguyên kích thước ảnh để PDF bài chấm khớp PDF scan.
         stamp = Image.new("RGBA", img.size, (0, 0, 0, 0))
         d2 = ImageDraw.Draw(stamp)
-        x0, y0 = apply_h(H, 13, 6.5)
-        x1, y1 = apply_h(H, 52, 19.5)
+        x0, y0 = apply_h(H, geo["STAMP"][0], geo["STAMP"][1])
+        x1, y1 = apply_h(H, geo["STAMP"][2], geo["STAMP"][3])
         d2.rounded_rectangle([x0, y0, x1, y1], radius=int(2 * scale),
                              fill=(255, 255, 255, 70),
                              outline=RED + (255,), width=max(4, int(0.7 * scale)))
@@ -219,6 +271,7 @@ def draw_graded(img_path, sheet, key_code, score, out_path, geo=GEO_F,
 
 def stamp_status(img_path, title, lines, out_path, geo=GEO_F, color=RED):
     """Đóng dấu trạng thái (CHỜ DUYỆT / TRÙNG QUÉT) lên trang chưa chấm."""
+    geo = _normalize_geo(geo)
     img = Image.open(img_path).convert("RGB")
     corners_px = detect_corners(img)
     H = homography(geo["CORNERS"], corners_px)
@@ -226,8 +279,8 @@ def stamp_status(img_path, title, lines, out_path, geo=GEO_F, color=RED):
                      corners_px[1][1] - corners_px[0][1]) / (
         geo["CORNERS"][1][0] - geo["CORNERS"][0][0])
     d2 = ImageDraw.Draw(img, "RGBA")
-    x0, y0 = apply_h(H, 13, 6.5)
-    x1, y1 = apply_h(H, 52, 19.5)
+    x0, y0 = apply_h(H, geo["STAMP"][0], geo["STAMP"][1])
+    x1, y1 = apply_h(H, geo["STAMP"][2], geo["STAMP"][3])
     d2.rounded_rectangle([x0, y0, x1, y1], radius=int(2 * scale),
                          fill=(255, 255, 255, 70),
                          outline=color + (255,), width=max(4, int(0.7 * scale)))

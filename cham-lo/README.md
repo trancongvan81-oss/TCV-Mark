@@ -11,7 +11,11 @@ mực đỏ ở góc trên-trái phiếu).
   chiếu hai lượt đọc 1-1 (`compare`), chấm + xuất Excel thống kê/biểu đồ/rà
   soát/bất thường (`score`).
 - `ve_bai_cham.py` — vẽ ảnh bài chấm + dấu điểm, gộp PDF cả phòng đúng thứ
-  tự trang file scan.
+  tự trang file scan. Mặc định mẫu F; mẫu khác truyền
+  `geo="mau-phieu/hinh_hoc_<mẫu>.json"` (hoặc `load_geo(...)`) — đã tích hợp
+  và kiểm chứng vẽ khoanh/dấu điểm trên mẫu M.2025.40.8.6 (phiếu giả lập
+  12/4/6, 8,50 điểm, khoanh khớp từng ô; hồi quy mẫu F không đổi). Số câu
+  vượt sức chứa mẫu thì báo lỗi, không vẽ sai.
 - `sheet_f_geometry.js` — hình học mẫu F (phiếu gốc Bộ 2025) trích từ TCV Mark.
 - `mau-phieu/hieu_chuan_mau.py` — hiệu chuẩn hình học mẫu phiếu mới từ PDF
   mẫu trắng (trích tâm ô tô từ vector).

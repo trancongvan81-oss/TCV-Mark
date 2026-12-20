@@ -110,7 +110,10 @@ lại xảy ra.
    dấu CHỜ DUYỆT/TRÙNG QUÉT xếp cuối PDF, đủ số trang như file scan) kèm
    ảnh lẻ từng bài đặt tên theo SBD trong thư mục `bai-cham/`. Vị trí khoanh căn theo hình học mẫu
    phiếu + bốn ô vuông góc; mẫu F/T/M/E đã có hình học sẵn, mẫu mới hiệu
-   chuẩn một lần từ một phiếu mẫu trắng rồi dùng lại.
+   chuẩn một lần từ một phiếu mẫu trắng rồi dùng lại. `ve_bai_cham.py` nạp
+   hình học mẫu mới từ JSON hiệu chuẩn (`geo="mau-phieu/hinh_hoc_<mẫu>.json"`);
+   mẫu M.2025.40.8.6 (mẫu đã chấm 529 bài) đã tích hợp và kiểm chứng vẽ trên
+   phiếu giả lập 20/12/2026, số câu vượt sức chứa mẫu thì dừng báo lỗi.
 9. **Owner duyệt REVIEW.** Phiếu REVIEW chưa có điểm. Trợ lý gửi danh sách
    kèm ảnh cắt vùng lệch; Owner quyết, sửa bản đọc rồi chấm lại riêng các
    phiếu đó và vẽ lại trang bài chấm tương ứng.
