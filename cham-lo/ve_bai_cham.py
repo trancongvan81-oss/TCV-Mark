@@ -309,6 +309,16 @@ def stamp_status(img_path, title, lines, out_path, geo=GEO_F, color=RED):
     return out_path
 
 
+def make_absent_page(blank_img_path, sbd, out_path, geo=GEO_F):
+    """Bài trắng cho học sinh vắng (Owner chốt 20/12/2026): chèn trang phiếu
+    trắng đóng điểm -1 vào đúng vị trí SBD trong PDF bài chấm, để PDF đủ
+    một trang cho mỗi học sinh trong danh sách."""
+    geo_n = _normalize_geo(geo)
+    title = "-1" if geo_n.get("STAMP_STYLE") == "diem_box" else "ĐIỂM: -1"
+    return stamp_status(blank_img_path, title,
+                        ["SBD %s · Vắng" % sbd], out_path, geo=geo)
+
+
 if __name__ == "__main__":
     import sys
     base = "thu-nghiem-20261220"

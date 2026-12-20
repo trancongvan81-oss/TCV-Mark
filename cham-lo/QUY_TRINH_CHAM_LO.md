@@ -39,7 +39,11 @@ còn các đường sau — mỗi đường một bước chặn bắt buộc:
    dừng, kiểm tra đáp án/mã trước khi chốt kết quả.
 3. **Thiếu hoặc thừa phiếu:** **đối chiếu số lượng** với danh sách thí sinh
    từng phòng — SBD trong danh sách không có phiếu, phiếu SBD ngoài danh
-   sách — báo cáo đủ trước khi chấm. Phiếu **quét hai lần**: trùng SBD mà
+   sách — báo cáo đủ trước khi chấm. **Học sinh vắng** (Owner chốt
+   20/12/2026): SBD có trong danh sách nhưng không có phiếu thì điểm **-1**,
+   trạng thái VẮNG trong Excel (không tính vào điểm trung bình/phổ điểm),
+   và **chèn một bài trắng đóng dấu điểm -1** vào đúng vị trí SBD trong PDF
+   bài chấm — PDF đủ một trang cho mỗi học sinh trong danh sách. Phiếu **quét hai lần**: trùng SBD mà
    đáp án giống hệt từng ô thì chỉ chấm một bản, bản trùng bỏ qua ghi rõ
    trong kết quả (kinh nghiệm đợt 529 bài của Owner); trùng SBD mà đáp án
    khác nhau thì cả nhóm REVIEW để Owner quyết.
@@ -124,7 +128,8 @@ lại xảy ra.
    vẽ thử dấu điểm từng mẫu (`mau-phieu/kiem-chung/`).
 9. **Owner duyệt REVIEW.** Phiếu REVIEW chưa có điểm. Trợ lý gửi danh sách
    kèm ảnh cắt vùng lệch; Owner quyết, sửa bản đọc rồi chấm lại riêng các
-   phiếu đó và vẽ lại trang bài chấm tương ứng.
+   phiếu đó, vẽ lại trang bài chấm và đưa trang đó về đúng vị trí SBD
+   trong PDF cả phòng (không để ở cuối như lúc CHỜ DUYỆT).
 10. **Lưu hồ sơ.** Ảnh scan + đáp án + danh sách + Excel kết quả + PDF/ảnh
     bài chấm + hai file đọc JSON nằm cùng thư mục đợt trên Drive.
 

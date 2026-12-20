@@ -348,22 +348,36 @@ def write_excel(merged, key, cfg, roster, out_path):
         c.fill = PatternFill("solid", fgColor="D9E2F3")
 
     scores = []
-    for i, s in enumerate(merged, 1):
+    rows = []
+    for s in merged:
         info = (roster or {}).get(s["sbd"], {})
         if s["status"] == "OK":
             sc = score_sheet(s, key, cfg)
             s["score"] = sc
             scores.append(sc["tong"])
-            row = [i, s["sbd"], info.get("name", ""), info.get("cls", ""),
-                   info.get("room", ""), s["ma_de"],
+            rows.append((s["sbd"], [s["sbd"], info.get("name", ""),
+                   info.get("cls", ""), info.get("room", ""), s["ma_de"],
                    sc["diem1"], sc["diem2"], sc["diem3"], sc["tong"],
-                   "OK", "; ".join(s["notices"])]
+                   "OK", "; ".join(s["notices"])]))
         else:
-            row = [i, s["sbd"], info.get("name", ""), info.get("cls", ""),
-                   info.get("room", ""), s["ma_de"],
+            rows.append((s["sbd"], [s["sbd"], info.get("name", ""),
+                   info.get("cls", ""), info.get("room", ""), s["ma_de"],
                    None, None, None, None,
-                   s["status"], "; ".join(s["flags"] + s["notices"])]
-        ws.append(row)
+                   s["status"], "; ".join(s["flags"] + s["notices"])]))
+    # Học sinh vắng (Owner chốt 20/12/2026): có trong danh sách nhưng không
+    # có phiếu nào -> điểm -1, trạng thái VẮNG, chèn bài trắng đóng -1 vào
+    # PDF bài chấm đúng vị trí SBD. Không tính vào trung bình/phổ điểm.
+    absent = []
+    if roster:
+        co_phieu = {s["sbd"] for s in merged}
+        absent = sorted(set(roster) - co_phieu)
+        for sbd in absent:
+            info = roster.get(sbd, {})
+            rows.append((sbd, [sbd, info.get("name", ""), info.get("cls", ""),
+                   info.get("room", ""), None, None, None, None, -1,
+                   "VẮNG", "Vắng — không có phiếu, chèn bài trắng đóng điểm -1"]))
+    for i, (_, row) in enumerate(sorted(rows, key=lambda r: r[0]), 1):
+        ws.append([i] + row)
     for col, w in zip("ABCDEFGHIJKL", [6, 12, 24, 10, 10, 9, 10, 10, 10, 11, 11, 50]):
         ws.column_dimensions[col].width = w
     for r in ws.iter_rows(min_row=2, max_col=12):
@@ -382,6 +396,8 @@ def write_excel(merged, key, cfg, roster, out_path):
                sum(1 for s in merged if s["status"] == "REVIEW")])
     st.append(["Số phiếu quét trùng đã bỏ",
                sum(1 for s in merged if s["status"] == "TRUNG_QUET")])
+    st.append(["Số học sinh vắng (điểm -1, không tính trung bình)",
+               len(absent)])
     if scores:
         st.append(["Điểm trung bình", round(sum(scores) / n_ok, 2)])
         st.append(["Điểm cao nhất", max(scores)])
