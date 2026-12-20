@@ -175,8 +175,8 @@ def draw_graded(img_path, sheet, key_code, score, out_path, geo=GEO_F,
         # nguyên kích thước ảnh để PDF bài chấm khớp PDF scan.
         stamp = Image.new("RGBA", img.size, (0, 0, 0, 0))
         d2 = ImageDraw.Draw(stamp)
-        x0, y0 = apply_h(H, 13.5, 6.5)
-        x1, y1 = apply_h(H, 54.5, 19.5)
+        x0, y0 = apply_h(H, 13, 6.5)
+        x1, y1 = apply_h(H, 52, 19.5)
         d2.rounded_rectangle([x0, y0, x1, y1], radius=int(2 * scale),
                              fill=(255, 255, 255, 70),
                              outline=RED + (255,), width=max(4, int(0.7 * scale)))
@@ -185,7 +185,7 @@ def draw_graded(img_path, sheet, key_code, score, out_path, geo=GEO_F,
         t = "ĐIỂM: %s" % fmt(score["tong"])
         d2.text((cx - d2.textlength(t, font=f_big) / 2, y0 + int(0.8 * scale)),
                 t, font=f_big, fill=RED + (255,))
-        f_sm = font(int(3.3 * scale))
+        f_sm = font(int(3.15 * scale))
         line = "I: %s · II: %s · III: %s" % (
             fmt(score["diem1"]), fmt(score["diem2"]), fmt(score["diem3"]))
         d2.text((cx - d2.textlength(line, font=f_sm) / 2,
@@ -226,8 +226,8 @@ def stamp_status(img_path, title, lines, out_path, geo=GEO_F, color=RED):
                      corners_px[1][1] - corners_px[0][1]) / (
         geo["CORNERS"][1][0] - geo["CORNERS"][0][0])
     d2 = ImageDraw.Draw(img, "RGBA")
-    x0, y0 = apply_h(H, 13.5, 6.5)
-    x1, y1 = apply_h(H, 54.5, 19.5)
+    x0, y0 = apply_h(H, 13, 6.5)
+    x1, y1 = apply_h(H, 52, 19.5)
     d2.rounded_rectangle([x0, y0, x1, y1], radius=int(2 * scale),
                          fill=(255, 255, 255, 70),
                          outline=color + (255,), width=max(4, int(0.7 * scale)))
@@ -235,7 +235,7 @@ def stamp_status(img_path, title, lines, out_path, geo=GEO_F, color=RED):
     f_big = font(int(5.4 * scale))
     d2.text((cx - d2.textlength(title, font=f_big) / 2, y0 + int(0.8 * scale)),
             title, font=f_big, fill=color + (255,))
-    f_sm = font(int(3.3 * scale))
+    f_sm = font(int(3.15 * scale))
     for i, line in enumerate(lines[:1]):
         d2.text((cx - d2.textlength(line, font=f_sm) / 2,
                  y0 + int(8.2 * scale)),
