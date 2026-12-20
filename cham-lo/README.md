@@ -18,9 +18,21 @@ mực đỏ ở góc trên-trái phiếu).
   vượt sức chứa mẫu thì báo lỗi, không vẽ sai.
 - `sheet_f_geometry.js` — hình học mẫu F (phiếu gốc Bộ 2025) trích từ TCV Mark.
 - `mau-phieu/hieu_chuan_mau.py` — hiệu chuẩn hình học mẫu phiếu mới từ PDF
-  mẫu trắng (trích tâm ô tô từ vector).
-- `mau-phieu/hinh_hoc_M2025_40_8_6.json` — hình học mẫu M.2025.40.8.6
-  (Phần I 40, Phần II 8, Phần III 6, SBD 8 số, mã đề 4 số).
+  mẫu trắng (trích tâm ô tô từ vector, gom theo khung hộp in sẵn, đối chiếu
+  tổng số ô với sức chứa; lệch là dừng báo lỗi). JSON xuất kèm
+  `stamp_mm`/`stamp_style` — vị trí/kiểu dấu điểm xử lí sẵn cho từng mẫu,
+  `ve_bai_cham.py` đọc trực tiếp từ JSON.
+- Mẫu **mã đề 4 số** đã hiệu chuẩn sẵn (Owner chốt phạm vi 20/12/2026; các
+  mẫu M.2025 còn lại trong thư mục gốc là mã đề 3 số, ngoài phạm vi):
+
+  | Mẫu | Sức chứa I/II/III | SBD | JSON hình học | Dấu điểm |
+  |---|---|---|---|---|
+  | M.2025.40.8.6 SBD 8 (Color + BW dùng chung, hình học trùng tuyệt đối) | 40/8/6 | 8 số | `mau-phieu/hinh_hoc_M2025_40_8_6.json` | hộp đỏ (14; 6,5)–(53; 19,5) mm góc trên-trái |
+  | CV1239 (TN Maker) | 40/8/6 | 8 số | `mau-phieu/hinh_hoc_CV1239.json` | ghi vào ô "Điểm" có sẵn (18; 39)–(53; 53) mm, không đóng hộp đỏ |
+
+  Bản SBD 8 số (cập nhật 01/04/2025) là bản mới nhất, Owner chốt chỉ giữ
+  bản này; bản cũ SBD 6 số (17/02/2025) không dùng nữa. Ảnh overlay/crop
+  kiểm chứng từng mẫu ở `mau-phieu/kiem-chung/`.
 
 Thư mục Drive làm việc: "TCV Mark — Chấm lô", mỗi đợt một thư mục con
 `YYYY-MM-DD — Tên đợt` chứa `anh/`, `dap-an.xlsx`, `danh-sach.xlsx`,

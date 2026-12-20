@@ -45,8 +45,14 @@ def _normalize_geo(geo):
         with open(geo, encoding="utf-8") as f:
             geo = json.load(f)
     if "P1" in geo:
+        geo.setdefault("STAMP", [14, 6.5, 53, 19.5])
+        geo.setdefault("STAMP_STYLE", "box")
         return geo
-    stamp = [13, 6.5, 52, 19.5]  # khoảng trống góc trên-trái, Owner chốt 20/12
+    # hộp đỏ góc trên-trái cạnh tiêu đề, Owner duyệt vị trí 20/12/2026;
+    # JSON hiệu chuẩn có stamp_mm/stamp_style riêng thì dùng của mẫu đó
+    # (ví dụ CV1239 ghi vào ô "Điểm" có sẵn, stamp_style="diem_box").
+    stamp = geo.get("stamp_mm", [14, 6.5, 53, 19.5])
+    stamp_style = geo.get("stamp_style", "box")
     if "p1" in geo:  # JSON hiệu chuẩn từ PDF mẫu trắng
         cs = geo["corners_mm"]
         corners = [min(cs, key=lambda p: p[0] + p[1]),
@@ -59,6 +65,7 @@ def _normalize_geo(geo):
             p3.append([min(xs) - 4.2, blk["dash"][1] - 5.5,
                        max(xs) + 4.2, blk["digits"][-1][0][1] + 4.5])
         return {"CORNERS": corners, "RB": 1.45, "STAMP": stamp,
+                "STAMP_STYLE": stamp_style,
                 "P1": geo["p1"], "P2": geo["p2"], "P3": p3}
     # GEO_F: P1 4 khối x 10 hàng, P2 từng cặp cột Đúng/Sai, P3 lưới chữ số
     p1 = [[[x, geo["P1_Y"][row]] for x in blk]
@@ -68,6 +75,7 @@ def _normalize_geo(geo):
     p3 = [[xs[0] - 4.2, geo["P3_DASH"] - 5.5, xs[3] + 4.2,
            geo["P3_D"][-1] + 4.5] for xs in geo["P3_X"]]
     return {"CORNERS": geo["CORNERS"], "RB": geo["RB"], "STAMP": stamp,
+            "STAMP_STYLE": stamp_style,
             "P1": p1, "P2": p2, "P3": p3}
 
 
@@ -229,12 +237,15 @@ def draw_graded(img_path, sheet, key_code, score, out_path, geo=GEO_F,
         d2 = ImageDraw.Draw(stamp)
         x0, y0 = apply_h(H, geo["STAMP"][0], geo["STAMP"][1])
         x1, y1 = apply_h(H, geo["STAMP"][2], geo["STAMP"][3])
-        d2.rounded_rectangle([x0, y0, x1, y1], radius=int(2 * scale),
-                             fill=(255, 255, 255, 70),
-                             outline=RED + (255,), width=max(4, int(0.7 * scale)))
+        diem_box = geo.get("STAMP_STYLE") == "diem_box"
+        if not diem_box:
+            d2.rounded_rectangle([x0, y0, x1, y1], radius=int(2 * scale),
+                                 fill=(255, 255, 255, 70),
+                                 outline=RED + (255,), width=max(4, int(0.7 * scale)))
         cx = (x0 + x1) / 2
         f_big = font(int(6 * scale))
-        t = "ĐIỂM: %s" % fmt(score["tong"])
+        # ô "Điểm" có sẵn nhãn in trên phiếu nên chỉ ghi số, không lặp "ĐIỂM:"
+        t = fmt(score["tong"]) if diem_box else "ĐIỂM: %s" % fmt(score["tong"])
         d2.text((cx - d2.textlength(t, font=f_big) / 2, y0 + int(0.8 * scale)),
                 t, font=f_big, fill=RED + (255,))
         f_sm = font(int(3.15 * scale))
@@ -281,9 +292,10 @@ def stamp_status(img_path, title, lines, out_path, geo=GEO_F, color=RED):
     d2 = ImageDraw.Draw(img, "RGBA")
     x0, y0 = apply_h(H, geo["STAMP"][0], geo["STAMP"][1])
     x1, y1 = apply_h(H, geo["STAMP"][2], geo["STAMP"][3])
-    d2.rounded_rectangle([x0, y0, x1, y1], radius=int(2 * scale),
-                         fill=(255, 255, 255, 70),
-                         outline=color + (255,), width=max(4, int(0.7 * scale)))
+    if geo.get("STAMP_STYLE") != "diem_box":
+        d2.rounded_rectangle([x0, y0, x1, y1], radius=int(2 * scale),
+                             fill=(255, 255, 255, 70),
+                             outline=color + (255,), width=max(4, int(0.7 * scale)))
     cx = (x0 + x1) / 2
     f_big = font(int(5.4 * scale))
     d2.text((cx - d2.textlength(title, font=f_big) / 2, y0 + int(0.8 * scale)),

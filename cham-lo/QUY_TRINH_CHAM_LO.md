@@ -111,9 +111,17 @@ lại xảy ra.
    ảnh lẻ từng bài đặt tên theo SBD trong thư mục `bai-cham/`. Vị trí khoanh căn theo hình học mẫu
    phiếu + bốn ô vuông góc; mẫu F/T/M/E đã có hình học sẵn, mẫu mới hiệu
    chuẩn một lần từ một phiếu mẫu trắng rồi dùng lại. `ve_bai_cham.py` nạp
-   hình học mẫu mới từ JSON hiệu chuẩn (`geo="mau-phieu/hinh_hoc_<mẫu>.json"`);
-   mẫu M.2025.40.8.6 (mẫu đã chấm 529 bài) đã tích hợp và kiểm chứng vẽ trên
-   phiếu giả lập 20/12/2026, số câu vượt sức chứa mẫu thì dừng báo lỗi.
+   hình học mẫu mới từ JSON hiệu chuẩn (`geo="mau-phieu/hinh_hoc_<mẫu>.json"`),
+   JSON kèm `stamp_mm`/`stamp_style` nên dấu điểm tự đúng vị trí từng mẫu;
+   số câu vượt sức chứa mẫu thì dừng báo lỗi. Mẫu **mã đề 4 số** đã hiệu
+   chuẩn sẵn 20/12/2026 (Owner chốt phạm vi; mẫu M.2025 mã đề 3 số ngoài
+   phạm vi): M.2025.40.8.6 SBD 8 số Color/BW dùng chung
+   `hinh_hoc_M2025_40_8_6.json` (bản cập nhật mới nhất 01/04/2025; bản cũ
+   SBD 6 số Owner chốt không dùng) — đóng hộp đỏ
+   (14; 6,5)–(53; 19,5) mm góc trên-trái cạnh tiêu đề; CV1239
+   (`hinh_hoc_CV1239.json`) ghi điểm vào ô "Điểm" có sẵn
+   (18; 39)–(53; 53) mm, không đóng hộp đỏ. Đã kiểm chứng overlay tâm ô +
+   vẽ thử dấu điểm từng mẫu (`mau-phieu/kiem-chung/`).
 9. **Owner duyệt REVIEW.** Phiếu REVIEW chưa có điểm. Trợ lý gửi danh sách
    kèm ảnh cắt vùng lệch; Owner quyết, sửa bản đọc rồi chấm lại riêng các
    phiếu đó và vẽ lại trang bài chấm tương ứng.
