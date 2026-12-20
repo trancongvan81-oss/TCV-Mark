@@ -1,0 +1,27 @@
+# Chấm lô scan + Drive — TCV Mark
+
+Quy trình chấm trắc nghiệm theo lô: scan toàn bộ phiếu (điện thoại scan cả
+phòng thành một file PDF, hoặc máy scan từng phiếu) → up Google Drive → trợ
+lý chấm với rà soát đối chiếu 1-1 từng ô tô → trả Excel kết quả + PDF/ảnh
+bài chấm (khoanh xanh ô đúng, đỏ ô sai, vàng ô đáp án đúng chưa tô, dấu điểm
+mực đỏ ở góc trên-trái phiếu).
+
+- `QUY_TRINH_CHAM_LO.md` — văn bản quy trình đã chốt (đọc file này trước).
+- `cham_lo.py` — công cụ máy móc: nạp đáp án (`key`), kiểm ảnh (`qc`), đối
+  chiếu hai lượt đọc 1-1 (`compare`), chấm + xuất Excel thống kê/biểu đồ/rà
+  soát/bất thường (`score`).
+- `ve_bai_cham.py` — vẽ ảnh bài chấm + dấu điểm, gộp PDF cả phòng đúng thứ
+  tự trang file scan.
+- `sheet_f_geometry.js` — hình học mẫu F (phiếu gốc Bộ 2025) trích từ TCV Mark.
+- `mau-phieu/hieu_chuan_mau.py` — hiệu chuẩn hình học mẫu phiếu mới từ PDF
+  mẫu trắng (trích tâm ô tô từ vector).
+- `mau-phieu/hinh_hoc_M2025_40_8_6.json` — hình học mẫu M.2025.40.8.6
+  (Phần I 40, Phần II 8, Phần III 6, SBD 8 số, mã đề 4 số).
+
+Thư mục Drive làm việc: "TCV Mark — Chấm lô", mỗi đợt một thư mục con
+`YYYY-MM-DD — Tên đợt` chứa `anh/`, `dap-an.xlsx`, `danh-sach.xlsx`,
+`de-thi.pdf` (nếu có), kết quả trả về cùng thư mục.
+
+Quy tắc của Owner (20/12/2026): mỗi khi chốt thiết kế/quy trình/công cụ mới
+xong, cập nhật tất cả lên repo GitHub này để chuyển tài khoản Muse khác vẫn
+làm tiếp được.
