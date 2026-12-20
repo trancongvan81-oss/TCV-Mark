@@ -260,17 +260,17 @@ if __name__ == "__main__":
                     key["codes"][s["ma_de"]], sc, out)
         print("Đã vẽ", out, "tổng %.2f" % sc["tong"])
 
-    # Demo PDF cả phòng: giữ nguyên thứ tự trang của file scan gốc,
-    # trang REVIEW đóng dấu CHỜ DUYỆT thay vì điểm.
+    # Demo PDF cả phòng: trang sắp xếp theo SBD tăng dần (Owner chốt 20/12:
+    # scan không đúng thứ tự vẫn trả bài chấm đúng thứ tự SBD), trang
+    # REVIEW đóng dấu CHỜ DUYỆT và xếp cuối, không mất trang nào.
     pages = []
-    for s in merged:
+    for s in sorted(merged, key=lambda s: (s["status"] != "OK", s["sbd"])):
         if s["status"] == "OK":
             pages.append(Image.open("%s/bai-cham-%s.jpg" % (base, s["sbd"])))
         else:
             out = "%s/bai-cham-%s.jpg" % (base, s["sbd"])
             stamp_status("%s/anh/%s" % (base, s["file"]), "CHỜ DUYỆT",
-                         ["SBD %s · Mã đề %s" % (s["sbd"], s["ma_de"]),
-                          "Chưa chấm — chờ Owner duyệt"], out)
+                         ["SBD %s · Mã đề %s" % (s["sbd"], s["ma_de"])], out)
             pages.append(Image.open(out))
     pdf = "%s/bai-cham-ca-phong-mau.pdf" % base
     pages[0].save(pdf, save_all=True, append_images=pages[1:])

@@ -105,9 +105,10 @@ lại xảy ra.
    ba phần chữ nhỏ — không đè nội dung nào, giữ nguyên kích thước trang.
    Một thiết kế duy nhất cho cả hai cách scan: phiếu rời từng file hay cả
    phòng một file PDF nhiều trang đều đóng dấu theo từng trang; trả **một
-   PDF bài chấm đúng thứ tự/số trang file scan gốc** (trang REVIEW đóng dấu
-   CHỜ DUYỆT, trang quét trùng ghi TRÙNG QUÉT) kèm ảnh lẻ từng bài đặt tên
-   theo SBD trong thư mục `bai-cham/`. Vị trí khoanh căn theo hình học mẫu
+   PDF bài chấm sắp xếp theo SBD tăng dần** (Owner chốt 20/12/2026: scan
+   không đúng thứ tự vẫn trả đúng thứ tự SBD; trang REVIEW/trùng quét đóng
+   dấu CHỜ DUYỆT/TRÙNG QUÉT xếp cuối PDF, đủ số trang như file scan) kèm
+   ảnh lẻ từng bài đặt tên theo SBD trong thư mục `bai-cham/`. Vị trí khoanh căn theo hình học mẫu
    phiếu + bốn ô vuông góc; mẫu F/T/M/E đã có hình học sẵn, mẫu mới hiệu
    chuẩn một lần từ một phiếu mẫu trắng rồi dùng lại.
 9. **Owner duyệt REVIEW.** Phiếu REVIEW chưa có điểm. Trợ lý gửi danh sách
