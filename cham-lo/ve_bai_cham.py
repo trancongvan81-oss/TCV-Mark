@@ -106,10 +106,18 @@ def detect_corners(img):
             cy = (sl[0].start + sl[0].stop) / 2
             cx = (sl[1].start + sl[1].stop) / 2
             cands.append((cx, cy))
-    corners = []
-    for tx, ty in [(0, 0), (W, 0), (W, H), (0, H)]:
-        corners.append(min(cands, key=lambda p: (p[0] - tx) ** 2 + (p[1] - ty) ** 2))
-    return corners
+    # Ô vuông góc phiếu nằm thành hai cột dọc hai mép phiếu; logo app quét
+    # (CamScanner...) ở góc ảnh cũng đen vuông nhưng lệch khỏi hai cột đó,
+    # chọn theo góc ảnh sẽ bắt nhầm logo -> lệch toàn bộ vòng khoanh.
+    # Chỉ lấy ứng viên sát mép trái/phải nhất rồi chọn y cực trị mỗi bên.
+    if not cands:
+        raise ValueError("Không tìm thấy ô vuông góc phiếu")
+    x_min = min(p[0] for p in cands)
+    x_max = max(p[0] for p in cands)
+    left = [p for p in cands if p[0] < x_min + 0.03 * W]
+    right = [p for p in cands if p[0] > x_max - 0.03 * W]
+    return [min(left, key=lambda p: p[1]), min(right, key=lambda p: p[1]),
+            max(right, key=lambda p: p[1]), max(left, key=lambda p: p[1])]
 
 
 def homography(src, dst):
