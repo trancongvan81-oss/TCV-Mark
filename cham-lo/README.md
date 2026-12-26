@@ -43,3 +43,7 @@ Thư mục Drive làm việc: "TCV Mark — Chấm lô", mỗi đợt một thư
 Quy tắc của Owner (20/12/2026): mỗi khi chốt thiết kế/quy trình/công cụ mới
 xong, cập nhật tất cả lên repo GitHub này để chuyển tài khoản Muse khác vẫn
 làm tiếp được.
+
+Đợt thật đầu tiên (phúc khảo Toán 12 HK1, 25/12/2026) đã chốt trọn 8/8 bài;
+bài học về logo app quét khi căn phiếu, ghi lại Excel bằng LibreOffice và
+xử lí lệch mã đề viết tay/ô tô ghi ở cuối `QUY_TRINH_CHAM_LO.md`.

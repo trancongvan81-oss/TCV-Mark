@@ -195,3 +195,30 @@ Ba phiếu test phiếu F mã 1201 (đáp án Toán 12 HK1): hai lượt đọc 
 100% từng ô; phiếu đúng hết ra 10,00; phiếu lỗi tô chủ ý ra 8,50
 (2,50 · 3,50 · 2,50) kèm ghi chú tô hai ô/bỏ trống; phiếu mã 9999 bị chặn
 fail-closed vào REVIEW. Khớp toàn bộ điểm kì vọng tính tay trước.
+
+## Phúc khảo và bài học đợt thật đầu tiên (25/12/2026)
+
+Đợt thật đầu tiên là phúc khảo Toán 12 HK1: Owner gửi danh sách + đáp án
+toàn khối nhưng chỉ giao chấm các bài phúc khảo (7 PDF theo phòng, 8 bài)
+— chỉ chấm đúng phần được giao, không tự mở rộng ra cả đợt. Cả 8 bài chốt
+điểm sau hai lượt đọc 1-1 và phân xử ô mơ hồ; xuất kết quả **theo số phòng
+tăng dần, trong phòng SBD từ bé tới lớn** (cả Excel lẫn PDF bài chấm) khi
+Owner yêu cầu thứ tự đó.
+
+Ba bài học bắt buộc áp dụng từ nay:
+
+1. **Logo app quét ở góc ảnh** (CamScanner...) là khối đen vuông, khâu căn
+   phiếu theo 4 ô vuông góc dễ bắt nhầm logo thay ô vuông góc phiếu, làm
+   lệch toàn bộ vòng khoanh. `detect_corners` trong `ve_bai_cham.py` đã sửa:
+   chỉ lấy ứng viên sát hai mép trái/phải của phiếu rồi chọn y cực trị mỗi
+   bên. Vẽ xong vẫn phải kiểm mắt một trang trước khi giao.
+2. **Excel giao Owner phải ghi lại bằng LibreOffice ra thư mục/tên khác**
+   rồi mới đổi tên giao; ghi đè cùng tên/thư mục khiến bước chuyển đổi bị bỏ
+   qua lặng lẽ, file vẫn là bản openpyxl và Excel thật báo recover. Kiểm
+   chứng file cuối là bản ghi lại (ví dụ có `xl/sharedStrings.xml`) và đọc
+   lại dữ liệu trước khi giao.
+3. **Lệch mã đề viết tay/ô tô đưa Owner quyết kèm điểm cả hai phương án**,
+   không tự sửa: ca tô 1111/viết tay 1222 chấm theo mã viết tay sau khi đối
+   chiếu đáp án khớp; ca số viết tay nhìn giống số khác (4 giống 9) Owner
+   đọc lại là căn cứ chốt. Ô mơ hồ chênh điểm (chấm nhỏ ở ô dấu trừ) cũng
+   trình ảnh phóng to so sánh và để Owner quyết.
